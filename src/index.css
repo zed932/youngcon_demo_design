@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Alright Sans";
+  src: url("./assets/fonts/Alright-Sans-Regular-1v9-Trial.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alright Sans";
+  src: url("./assets/fonts/Alright-Sans-Medium-1v9-Trial.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alright Sans";
+  src: url("./assets/fonts/Alright-Sans-Bold-1v9-Trial.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alright Sans";
+  src: url("./assets/fonts/Alright-Sans-Black-1v9-Trial.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
+:root {
+  /* extracted from colors.json and grouped by Yandex-like roles */
+  --bg-base: #ffffff;
+  --bg-app: #f5f7fa;
+  --text-primary: #030509;
+  --text-secondary: #353754;
+  --text-muted: #5f6475;
+  --line-soft: #dce5ef;
+  --line-strong: #c3d7e6;
+
+  --accent-brand: #fcff72;
+  --accent-brand-strong: #ff87bb;
+  --accent-info: #c59eff;
+  --accent-violet: #c59eff;
+  --accent-live: #ff87bb;
+
+  --font-body:
+    "Yandex Sans Text",
+    "Yandex Sans Display",
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  --font-heading:
+    "Yandex Sans Text",
+    "Yandex Sans Display",
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.yc-heading {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.yc-shell {
+  max-width: 420px;
+  margin: 0 auto;
+  background: var(--bg-base);
+  border-inline: 1px solid var(--line-soft);
+  min-height: 100%;
+}
+
+.yc-card {
+  background: var(--bg-base);
+  border: 1px solid var(--line-soft);
+  border-radius: 20px;
+  box-shadow: 0 1px 1px rgb(3 5 9 / 4%);
+}
+
+.yc-pill {
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.yc-surface-1 {
+  background: #151621;
+  border: 1px solid rgb(255 255 255 / 8%);
+}
+
+.yc-surface-2 {
+  background: #353754;
+  border: 1px solid rgb(255 255 255 / 12%);
+}
+
+.yc-surface-3 {
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(255 255 255 / 14%);
+}
+
+.yc-btn-primary {
+  background: #fcff72;
+  color: #000;
+  border-radius: 14px;
+  font-weight: 800;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  box-shadow: 0 0 20px rgb(252 255 114 / 35%);
+}
+
+.yc-btn-primary:hover {
+  background: #ff87bb;
+  box-shadow: 0 0 24px rgb(255 135 187 / 45%);
+}
+
+.yc-btn-secondary {
+  background: #353754;
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 14px;
+  font-weight: 700;
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.yc-btn-secondary:hover {
+  background: #c59eff;
+  color: #000;
+}
+
+.yc-caption {
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.yc-animate-rise {
+  animation: yc-rise 260ms ease both;
+}
+
+@keyframes yc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

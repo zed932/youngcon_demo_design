@@ -1,0 +1,937 @@
+{
+  "colors": [
+    {
+      "id": "color-1",
+      "hex": "#ffffff",
+      "rgb": {
+        "r": 255,
+        "g": 255,
+        "b": 255
+      },
+      "usage": 2271,
+      "sources": [
+        {
+          "property": "color",
+          "count": 251
+        },
+        {
+          "property": "border-color",
+          "count": 251
+        },
+        {
+          "property": "border-top-color",
+          "count": 251
+        },
+        {
+          "property": "border-right-color",
+          "count": 251
+        },
+        {
+          "property": "border-bottom-color",
+          "count": 251
+        },
+        {
+          "property": "border-left-color",
+          "count": 251
+        },
+        {
+          "property": "outline-color",
+          "count": 251
+        },
+        {
+          "property": "text-decoration-color",
+          "count": 251
+        },
+        {
+          "property": "column-rule-color",
+          "count": 251
+        },
+        {
+          "property": "background-color",
+          "count": 12
+        }
+      ],
+      "elements": 2271
+    },
+    {
+      "id": "color-2",
+      "hex": "#000000",
+      "rgb": {
+        "r": 0,
+        "g": 0,
+        "b": 0
+      },
+      "usage": 450,
+      "sources": [
+        {
+          "property": "color",
+          "count": 50
+        },
+        {
+          "property": "border-color",
+          "count": 50
+        },
+        {
+          "property": "border-top-color",
+          "count": 50
+        },
+        {
+          "property": "border-right-color",
+          "count": 50
+        },
+        {
+          "property": "border-bottom-color",
+          "count": 50
+        },
+        {
+          "property": "border-left-color",
+          "count": 50
+        },
+        {
+          "property": "outline-color",
+          "count": 50
+        },
+        {
+          "property": "text-decoration-color",
+          "count": 50
+        },
+        {
+          "property": "column-rule-color",
+          "count": 50
+        }
+      ],
+      "elements": 450
+    },
+    {
+      "id": "color-3",
+      "hex": "#030509",
+      "rgb": {
+        "r": 3,
+        "g": 5,
+        "b": 9
+      },
+      "usage": 327,
+      "sources": [
+        {
+          "property": "color",
+          "count": 36
+        },
+        {
+          "property": "border-color",
+          "count": 36
+        },
+        {
+          "property": "border-top-color",
+          "count": 36
+        },
+        {
+          "property": "border-right-color",
+          "count": 36
+        },
+        {
+          "property": "border-bottom-color",
+          "count": 36
+        },
+        {
+          "property": "border-left-color",
+          "count": 36
+        },
+        {
+          "property": "outline-color",
+          "count": 36
+        },
+        {
+          "property": "text-decoration-color",
+          "count": 36
+        },
+        {
+          "property": "column-rule-color",
+          "count": 36
+        },
+        {
+          "property": "background-color",
+          "count": 3
+        }
+      ],
+      "elements": 327
+    },
+    {
+      "id": "color-4",
+      "hex": "#353754",
+      "rgb": {
+        "r": 53,
+        "g": 55,
+        "b": 84
+      },
+      "usage": 283,
+      "sources": [
+        {
+          "property": "color",
+          "count": 30
+        },
+        {
+          "property": "border-color",
+          "count": 30
+        },
+        {
+          "property": "border-top-color",
+          "count": 30
+        },
+        {
+          "property": "border-right-color",
+          "count": 30
+        },
+        {
+          "property": "border-bottom-color",
+          "count": 30
+        },
+        {
+          "property": "border-left-color",
+          "count": 30
+        },
+        {
+          "property": "outline-color",
+          "count": 30
+        },
+        {
+          "property": "text-decoration-color",
+          "count": 30
+        },
+        {
+          "property": "column-rule-color",
+          "count": 30
+        },
+        {
+          "property": "background-color",
+          "count": 13
+        }
+      ],
+      "elements": 283
+    },
+    {
+      "id": "color-5",
+      "hex": "#fcff72",
+      "rgb": {
+        "r": 252,
+        "g": 255,
+        "b": 114
+      },
+      "usage": 203,
+      "sources": [
+        {
+          "property": "color",
+          "count": 22
+        },
+        {
+          "property": "border-color",
+          "count": 22
+        },
+        {
+          "property": "border-top-color",
+          "count": 22
+        },
+        {
+          "property": "border-right-color",
+          "count": 22
+        },
+        {
+          "property": "border-bottom-color",
+          "count": 22
+        },
+        {
+          "property": "border-left-color",
+          "count": 22
+        },
+        {
+          "property": "outline-color",
+          "count": 22
+        },
+        {
+          "property": "text-decoration-color",
+          "count": 22
+        },
+        {
+          "property": "column-rule-color",
+          "count": 22
+        },
+        {
+          "property": "background-color",
+          "count": 5
+        }
+      ],
+      "elements": 203
+    },
+    {
+      "id": "color-6",
+      "hex": "#c3d7e6",
+      "rgb": {
+        "r": 195,
+        "g": 215,
+        "b": 230
+      },
+      "usage": 172,
+      "sources": [
+        {
+          "property": "color",
+          "count": 19
+        },
+        {
+          "property": "border-color",
+          "count": 19
+        },
+        {
+          "property": "border-top-color",
+          "count": 19
+        },
+        {
+          "property": "border-right-color",
+          "count": 19
+        },
+        {
+          "property": "border-bottom-color",
+          "count": 19
+        },
+        {
+          "property": "border-left-color",
+          "count": 19
+        },
+        {
+          "property": "outline-color",
+          "count": 19
+        },
+        {
+          "property": "text-decoration-color",
+          "count": 19
+        },
+        {
+          "property": "column-rule-color",
+          "count": 19
+        },
+        {
+          "property": "background-color",
+          "count": 1
+        }
+      ],
+      "elements": 172
+    },
+    {
+      "id": "color-7",
+      "hex": "#b787ff",
+      "rgb": {
+        "r": 183,
+        "g": 135,
+        "b": 255
+      },
+      "usage": 158,
+      "sources": [
+        {
+          "property": "color",
+          "count": 17
+        },
+        {
+          "property": "border-color",
+          "count": 17
+        },
+        {
+          "property": "border-top-color",
+          "count": 17
+        },
+        {
+          "property": "border-right-color",
+          "count": 17
+        },
+        {
+          "property": "border-bottom-color",
+          "count": 17
+        },
+        {
+          "property": "border-left-color",
+          "count": 17
+        },
+        {
+          "property": "outline-color",
+          "count": 17
+        },
+        {
+          "property": "text-decoration-color",
+          "count": 17
+        },
+        {
+          "property": "column-rule-color",
+          "count": 17
+        },
+        {
+          "property": "background-color",
+          "count": 5
+        }
+      ],
+      "elements": 158
+    },
+    {
+      "id": "color-8",
+      "hex": "#f56858",
+      "rgb": {
+        "r": 245,
+        "g": 104,
+        "b": 88
+      },
+      "usage": 55,
+      "sources": [
+        {
+          "property": "color",
+          "count": 6
+        },
+        {
+          "property": "border-color",
+          "count": 6
+        },
+        {
+          "property": "border-top-color",
+          "count": 6
+        },
+        {
+          "property": "border-right-color",
+          "count": 6
+        },
+        {
+          "property": "border-bottom-color",
+          "count": 6
+        },
+        {
+          "property": "border-left-color",
+          "count": 6
+        },
+        {
+          "property": "outline-color",
+          "count": 6
+        },
+        {
+          "property": "text-decoration-color",
+          "count": 6
+        },
+        {
+          "property": "column-rule-color",
+          "count": 6
+        },
+        {
+          "property": "background-color",
+          "count": 1
+        }
+      ],
+      "elements": 55
+    },
+    {
+      "id": "color-9",
+      "hex": "#f8604a",
+      "rgb": {
+        "r": 248,
+        "g": 96,
+        "b": 74
+      },
+      "usage": 55,
+      "sources": [
+        {
+          "property": "color",
+          "count": 6
+        },
+        {
+          "property": "border-color",
+          "count": 6
+        },
+        {
+          "property": "border-top-color",
+          "count": 6
+        },
+        {
+          "property": "border-right-color",
+          "count": 6
+        },
+        {
+          "property": "border-bottom-color",
+          "count": 6
+        },
+        {
+          "property": "border-left-color",
+          "count": 6
+        },
+        {
+          "property": "outline-color",
+          "count": 6
+        },
+        {
+          "property": "text-decoration-color",
+          "count": 6
+        },
+        {
+          "property": "column-rule-color",
+          "count": 6
+        },
+        {
+          "property": "background-color",
+          "count": 1
+        }
+      ],
+      "elements": 55
+    },
+    {
+      "id": "color-10",
+      "hex": "#ffa0c4",
+      "rgb": {
+        "r": 255,
+        "g": 160,
+        "b": 196
+      },
+      "usage": 37,
+      "sources": [
+        {
+          "property": "color",
+          "count": 4
+        },
+        {
+          "property": "border-color",
+          "count": 4
+        },
+        {
+          "property": "border-top-color",
+          "count": 4
+        },
+        {
+          "property": "border-right-color",
+          "count": 4
+        },
+        {
+          "property": "border-bottom-color",
+          "count": 4
+        },
+        {
+          "property": "border-left-color",
+          "count": 4
+        },
+        {
+          "property": "outline-color",
+          "count": 4
+        },
+        {
+          "property": "text-decoration-color",
+          "count": 4
+        },
+        {
+          "property": "column-rule-color",
+          "count": 4
+        },
+        {
+          "property": "background-color",
+          "count": 1
+        }
+      ],
+      "elements": 37
+    },
+    {
+      "id": "color-11",
+      "hex": "#7137ff",
+      "rgb": {
+        "r": 113,
+        "g": 55,
+        "b": 255
+      },
+      "usage": 28,
+      "sources": [
+        {
+          "property": "color",
+          "count": 3
+        },
+        {
+          "property": "border-color",
+          "count": 3
+        },
+        {
+          "property": "border-top-color",
+          "count": 3
+        },
+        {
+          "property": "border-right-color",
+          "count": 3
+        },
+        {
+          "property": "border-bottom-color",
+          "count": 3
+        },
+        {
+          "property": "border-left-color",
+          "count": 3
+        },
+        {
+          "property": "outline-color",
+          "count": 3
+        },
+        {
+          "property": "text-decoration-color",
+          "count": 3
+        },
+        {
+          "property": "column-rule-color",
+          "count": 3
+        },
+        {
+          "property": "background-color",
+          "count": 1
+        }
+      ],
+      "elements": 28
+    },
+    {
+      "id": "color-12",
+      "hex": "#34cedf",
+      "rgb": {
+        "r": 52,
+        "g": 206,
+        "b": 223
+      },
+      "usage": 28,
+      "sources": [
+        {
+          "property": "color",
+          "count": 3
+        },
+        {
+          "property": "border-color",
+          "count": 3
+        },
+        {
+          "property": "border-top-color",
+          "count": 3
+        },
+        {
+          "property": "border-right-color",
+          "count": 3
+        },
+        {
+          "property": "border-bottom-color",
+          "count": 3
+        },
+        {
+          "property": "border-left-color",
+          "count": 3
+        },
+        {
+          "property": "outline-color",
+          "count": 3
+        },
+        {
+          "property": "text-decoration-color",
+          "count": 3
+        },
+        {
+          "property": "column-rule-color",
+          "count": 3
+        },
+        {
+          "property": "background-color",
+          "count": 1
+        }
+      ],
+      "elements": 28
+    },
+    {
+      "id": "color-13",
+      "hex": "#f5c531",
+      "rgb": {
+        "r": 245,
+        "g": 197,
+        "b": 49
+      },
+      "usage": 28,
+      "sources": [
+        {
+          "property": "color",
+          "count": 3
+        },
+        {
+          "property": "border-color",
+          "count": 3
+        },
+        {
+          "property": "border-top-color",
+          "count": 3
+        },
+        {
+          "property": "border-right-color",
+          "count": 3
+        },
+        {
+          "property": "border-bottom-color",
+          "count": 3
+        },
+        {
+          "property": "border-left-color",
+          "count": 3
+        },
+        {
+          "property": "outline-color",
+          "count": 3
+        },
+        {
+          "property": "text-decoration-color",
+          "count": 3
+        },
+        {
+          "property": "column-rule-color",
+          "count": 3
+        },
+        {
+          "property": "background-color",
+          "count": 1
+        }
+      ],
+      "elements": 28
+    },
+    {
+      "id": "color-14",
+      "hex": "#4e5fe3",
+      "rgb": {
+        "r": 78,
+        "g": 95,
+        "b": 227
+      },
+      "usage": 28,
+      "sources": [
+        {
+          "property": "color",
+          "count": 3
+        },
+        {
+          "property": "border-color",
+          "count": 3
+        },
+        {
+          "property": "border-top-color",
+          "count": 3
+        },
+        {
+          "property": "border-right-color",
+          "count": 3
+        },
+        {
+          "property": "border-bottom-color",
+          "count": 3
+        },
+        {
+          "property": "border-left-color",
+          "count": 3
+        },
+        {
+          "property": "outline-color",
+          "count": 3
+        },
+        {
+          "property": "text-decoration-color",
+          "count": 3
+        },
+        {
+          "property": "column-rule-color",
+          "count": 3
+        },
+        {
+          "property": "background-color",
+          "count": 1
+        }
+      ],
+      "elements": 28
+    },
+    {
+      "id": "color-15",
+      "hex": "#ff87bb",
+      "rgb": {
+        "r": 255,
+        "g": 135,
+        "b": 187
+      },
+      "usage": 10,
+      "sources": [
+        {
+          "property": "color",
+          "count": 1
+        },
+        {
+          "property": "border-color",
+          "count": 1
+        },
+        {
+          "property": "border-top-color",
+          "count": 1
+        },
+        {
+          "property": "border-right-color",
+          "count": 1
+        },
+        {
+          "property": "border-bottom-color",
+          "count": 1
+        },
+        {
+          "property": "border-left-color",
+          "count": 1
+        },
+        {
+          "property": "outline-color",
+          "count": 1
+        },
+        {
+          "property": "text-decoration-color",
+          "count": 1
+        },
+        {
+          "property": "column-rule-color",
+          "count": 1
+        },
+        {
+          "property": "background-color",
+          "count": 1
+        }
+      ],
+      "elements": 10
+    },
+    {
+      "id": "color-16",
+      "hex": "#0f1019",
+      "rgb": {
+        "r": 15,
+        "g": 16,
+        "b": 25
+      },
+      "usage": 7,
+      "sources": [
+        {
+          "property": "background-color",
+          "count": 7
+        }
+      ],
+      "elements": 7
+    },
+    {
+      "id": "color-17",
+      "hex": "#00020a",
+      "rgb": {
+        "r": 0,
+        "g": 2,
+        "b": 10
+      },
+      "usage": 4,
+      "sources": [
+        {
+          "property": "background-color",
+          "count": 4
+        }
+      ],
+      "elements": 4
+    },
+    {
+      "id": "color-18",
+      "hex": "#fcff82",
+      "rgb": {
+        "r": 252,
+        "g": 255,
+        "b": 130
+      },
+      "usage": 2,
+      "sources": [
+        {
+          "property": "background-color",
+          "count": 2
+        }
+      ],
+      "elements": 2
+    },
+    {
+      "id": "color-19",
+      "hex": "#151621",
+      "rgb": {
+        "r": 21,
+        "g": 22,
+        "b": 33
+      },
+      "usage": 1,
+      "sources": [
+        {
+          "property": "background-color",
+          "count": 1
+        }
+      ],
+      "elements": 1
+    },
+    {
+      "id": "color-20",
+      "hex": "#c59eff",
+      "rgb": {
+        "r": 197,
+        "g": 158,
+        "b": 255
+      },
+      "usage": 1,
+      "sources": [
+        {
+          "property": "background-color",
+          "count": 1
+        }
+      ],
+      "elements": 1
+    },
+    {
+      "id": "color-21",
+      "hex": "#ffc6e7",
+      "rgb": {
+        "r": 255,
+        "g": 198,
+        "b": 231
+      },
+      "usage": 1,
+      "sources": [
+        {
+          "property": "background-color",
+          "count": 1
+        }
+      ],
+      "elements": 1
+    },
+    {
+      "id": "color-22",
+      "hex": "#40c9da",
+      "rgb": {
+        "r": 64,
+        "g": 201,
+        "b": 218
+      },
+      "usage": 1,
+      "sources": [
+        {
+          "property": "background-color",
+          "count": 1
+        }
+      ],
+      "elements": 1
+    },
+    {
+      "id": "color-23",
+      "hex": "#ff8365",
+      "rgb": {
+        "r": 255,
+        "g": 131,
+        "b": 101
+      },
+      "usage": 1,
+      "sources": [
+        {
+          "property": "background-color",
+          "count": 1
+        }
+      ],
+      "elements": 1
+    }
+  ],
+  "totalColors": 23,
+  "extractedAt": "2026-03-31T13:19:02.008Z",
+  "metadata": {
+    "format": "color-palette-extractor",
+    "version": "1.0.0"
+  }
+}

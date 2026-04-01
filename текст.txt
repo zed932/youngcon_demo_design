@@ -1,0 +1,790 @@
+
+
+import React, { useState } from 'react';
+import {
+  Map as MapIcon,
+  Calendar,
+  User,
+  Search,
+  Play,
+  MapPin,
+  Coffee,
+  Mic,
+  Gamepad2,
+  ChevronRight,
+  ChevronLeft,
+  ChevronUp,
+  ChevronDown,
+  QrCode,
+  Briefcase,
+  Star,
+  Zap,
+  X,
+  Code,
+  Maximize,
+  Minimize
+} from 'lucide-react';
+
+// --- MOCK DATA ---
+const scheduleData = [
+  {
+    id: 1,
+    time: '11:00 - 12:30',
+    title: 'Открытие YoungCon: Будущее бигтеха',
+    speaker: 'Топ-менеджмент Яндекса',
+    role: 'Ключевые спикеры',
+    location: 'LIVE Арена (Главная)',
+    tags: ['Лекция', 'Бизнес', 'Main'],
+    streamAvailable: true,
+    description: 'Ежегодное открытие фестиваля. Поговорим о том, куда движутся технологии, какие навыки будут востребованы через 5 лет и как ИИ меняет наши продукты прямо сейчас.',
+    speakerBio: 'Лидеры направлений, визионеры и создатели ключевых продуктов. Они задают тренды в индустрии, формируют вектор развития технологий и знают, как построить сервисы, которыми будут пользоваться миллионы людей каждый день.'
+  },
+  {
+    id: 2,
+    time: '13:00 - 14:00',
+    title: 'Как мы переписали бэкенд на Go и выжили',
+    speaker: 'Алексей Смирнов',
+    role: 'Lead Backend Engineer, Yandex Go',
+    location: 'Лекторий B',
+    tags: ['Hardcore', 'Backend'],
+    streamAvailable: true,
+    description: 'Реальный кейс перехода с монолита на микросервисы. Разберем ошибки, архитектурные решения и профит, который мы получили.',
+    speakerBio: 'Алексей имеет 10+ лет опыта в бэкенд-разработке. Последние 4 года руководит командой кор-инфраструктуры в Yandex Go. Любит Go, Kubernetes и когда графики в Grafana зеленые. В свободное время контрибьютит в опенсорс и катается на сноуборде.'
+  },
+  {
+    id: 3,
+    time: '14:30 - 16:00',
+    title: 'Дизайн-ревью: Приноси свои макеты',
+    speaker: 'Команда дизайна Поиска',
+    role: 'UX/UI Designers',
+    location: 'Воркшоп зона',
+    tags: ['Интерактив', 'Дизайн'],
+    streamAvailable: false,
+    description: 'Разбираем работы участников в прямом эфире. Честный фидбек, советы по композиции и сеткам.',
+    speakerBio: 'Команда экспертов, отвечающая за визуальный язык крупнейшего поисковика. Ребята каждый день решают задачи на стыке аналитики, типографики и психологии пользователей. Победители престижных международных дизайн-премий.'
+  },
+  {
+    id: 4,
+    time: '16:30 - 17:30',
+    title: 'ML в рекомендательных системах Музыки',
+    speaker: 'Елена Кузнецова',
+    role: 'Data Scientist, Яндекс Музыка',
+    location: 'Лекторий А',
+    tags: ['ML', 'Лекция'],
+    streamAvailable: true,
+    description: 'Под капотом Моей Волны. Как мы анализируем миллионы прослушиваний и угадываем настроение пользователя с первых нот.',
+    speakerBio: 'Лена разрабатывает ML-модели, которые заставляют пользователей говорить "Ого, откуда они знают, что я хочу это послушать?". Эксперт в области нейросетей, обработки аудиосигналов и графовых моделей. Преподает машинное обучение в ШАД.'
+  }
+];
+
+const mapLocations = [
+  { id: 'main', title: 'Главная сцена', icon: Mic, color: 'bg-[#E1FF00]', top: '25%', left: '35%', floor: 1 },
+  { id: 'food', title: 'Фуд-корт', icon: Coffee, color: 'bg-[#FF66CC]', top: '75%', left: '25%', floor: 1 },
+  { id: 'chill', title: 'Зона отдыха', icon: Gamepad2, color: 'bg-[#9B51E0]', top: '65%', left: '60%', floor: 2 },
+  { id: 'lect', title: 'Лектории А и В', icon: MapPin, color: 'bg-[#00E5FF]', top: '35%', left: '50%', floor: 2 },
+  { id: 'hack', title: 'Зона Вузов', icon: Code, color: 'bg-white', top: '55%', left: '55%', floor: 1 },
+];
+
+const stickersData = [
+  { id: 1, name: 'Ранняя пташка', icon: Zap, unlocked: true, color: 'text-black bg-[#E1FF00]' },
+  { id: 2, name: 'Слушатель', icon: Mic, unlocked: true, color: 'text-white bg-[#9B51E0]' },
+  { id: 3, name: 'Кофеман', icon: Coffee, unlocked: false, color: 'text-gray-500 bg-gray-800' },
+  { id: 4, name: 'Нетворкер', icon: User, unlocked: true, color: 'text-black bg-[#00E5FF]' },
+  { id: 5, name: 'Квест пройден', icon: Star, unlocked: false, color: 'text-gray-500 bg-gray-800' },
+  { id: 6, name: 'Оффер в кармане!', icon: Briefcase, unlocked: false, color: 'text-gray-500 bg-gray-800' },
+];
+
+// --- COMPONENTS ---
+export default function YoungConApp() {
+  const [activeTab, setActiveTab] = useState('schedule');
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [activeStream, setActiveStream] = useState(null);
+  const [favorites, setFavorites] = useState([1]);
+
+  const filteredSchedule = scheduleData.filter(event =>
+    event.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    event.speaker.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const toggleFavorite = (id) => {
+    setFavorites(prev => prev.includes(id) ? prev.filter(f => f !== id) : [...prev, id]);
+  };
+
+  return (
+    <div className="flex flex-col h-screen bg-[#0A0A0A] font-sans text-white max-w-md mx-auto relative overflow-hidden shadow-2xl border-x border-gray-800 selection:bg-[#E1FF00] selection:text-black">
+      {/* --- HEADER --- */}
+      <header className="px-5 pt-12 pb-4 bg-[#0A0A0A]/90 backdrop-blur-md sticky top-0 z-40 border-b border-white/10 flex items-center justify-between transition-all">
+        {isSearchOpen ? (
+          <div className="flex items-center w-full bg-[#1A1A1A] rounded-2xl px-4 py-3 border border-[#E1FF00]/50">
+            <Search size={20} className="text-[#E1FF00]" />
+            <input
+              autoFocus
+              type="text"
+              placeholder="Спикер, тема, тег..."
+              className="bg-transparent border-none outline-none flex-1 ml-3 text-sm text-white placeholder-gray-500"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            <button onClick={() => { setIsSearchOpen(false); setSearchQuery(''); }}>
+              <X size={20} className="text-gray-400 hover:text-white" />
+            </button>
+          </div>
+        ) : (
+          <>
+            <div className="flex items-center gap-2">
+              <div className="bg-[#E1FF00] text-black font-black text-xl px-2 py-1 rounded-md tracking-tighter leading-none">
+                Y&Y
+              </div>
+              <span className="font-bold text-xl tracking-tight text-white">
+                YOUNG CON
+              </span>
+            </div>
+            <button
+              onClick={() => setIsSearchOpen(true)}
+              className="w-10 h-10 bg-[#1A1A1A] rounded-full flex items-center justify-center hover:bg-[#E1FF00] hover:text-black transition-colors border border-white/10"
+            >
+              <Search size={18} />
+            </button>
+          </>
+        )}
+      </header>
+
+      {/* --- MAIN CONTENT --- */}
+      <main className="flex-1 overflow-y-auto pb-28 scroll-smooth">
+        {activeTab === 'map' && <MapSection />}
+        {activeTab === 'schedule' && (
+          <ScheduleSection 
+            events={filteredSchedule} 
+            onSelectEvent={setSelectedEvent} 
+            onPlayStream={setActiveStream}
+            favorites={favorites}
+          />
+        )}
+        {activeTab === 'badge' && <BadgeSection />}
+      </main>
+
+      {/* --- MODALS & OVERLAYS --- */}
+      {selectedEvent && (
+        <EventModal 
+          event={selectedEvent} 
+          onClose={() => setSelectedEvent(null)} 
+          onPlayStream={() => {
+            setSelectedEvent(null);
+            setActiveStream(selectedEvent);
+          }}
+          isFavorite={favorites.includes(selectedEvent.id)}
+          onToggleFavorite={() => toggleFavorite(selectedEvent.id)}
+        />
+      )}
+
+      {activeStream && (
+        <StreamPlayer event={activeStream} onClose={() => setActiveStream(null)} />
+      )}
+
+      {/* --- TAB BAR --- */}
+      <nav className="absolute bottom-0 w-full max-w-md bg-[#0A0A0A]/80 backdrop-blur-xl border-t border-white/10 pb-6 pt-3 px-6 z-50">
+        <div className="flex justify-between items-center">
+          <TabItem icon={MapIcon} label="Карта" isActive={activeTab === 'map'} onClick={() => setActiveTab('map')} />
+          <TabItem icon={Calendar} label="Расписание" isActive={activeTab === 'schedule'} onClick={() => setActiveTab('schedule')} />
+          <TabItem icon={User} label="Мой бейдж" isActive={activeTab === 'badge'} onClick={() => setActiveTab('badge')} />
+        </div>
+      </nav>
+    </div>
+  );
+}
+
+// --- SCREENS ---
+function MapSection() {
+  const [focusedLoc, setFocusedLoc] = useState(null);
+  const [floor, setFloor] = useState(1); // Состояние для этажей
+
+  // Фильтруем локации по текущему этажу
+  const currentLocations = mapLocations.filter(loc => loc.floor === floor);
+
+  const getMapTransform = () => {
+    if (!focusedLoc) return 'rotateX(55deg) rotateZ(-35deg) translateZ(-30px) scale(1)';
+    const loc = currentLocations.find(l => l.id === focusedLoc);
+    if (!loc) return 'rotateX(55deg) rotateZ(-35deg) translateZ(-30px) scale(1)';
+    
+    const tx = (50 - parseInt(loc.left)) * 2;
+    const ty = (50 - parseInt(loc.top)) * 2;
+    return `rotateX(45deg) rotateZ(-35deg) translateZ(20px) translateX(${tx}px) translateY(${ty}px) scale(1.6)`;
+  };
+
+  return (
+    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 pb-10">
+      <div className="p-5">
+        <h2 className="text-3xl font-black mb-6 uppercase tracking-tight text-[#E1FF00]">Локации</h2>
+        
+        {/* Контейнер карты с навигацией внутри */}
+        <div className="relative w-full h-[520px] bg-[#111111] rounded-3xl overflow-hidden border border-white/10 mb-8 shadow-2xl flex items-center justify-center group perspective-[1200px]">
+          
+          {/* Переключатель этажей слева */}
+          <div className="absolute left-4 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-2 bg-[#1A1A1A]/80 backdrop-blur-md py-3 px-2 rounded-2xl border border-white/10 shadow-xl">
+            <button
+              onClick={() => { setFloor(2); setFocusedLoc(null); }}
+              disabled={floor === 2}
+              className={`p-2 rounded-xl transition-colors ${floor === 2 ? 'text-gray-700 cursor-not-allowed' : 'text-white hover:bg-white/10 hover:text-[#E1FF00]'}`}
+            >
+              <ChevronUp size={24} />
+            </button>
+            <div className="flex flex-col items-center my-1">
+              <span className="text-[#E1FF00] font-black text-2xl leading-none">{floor}</span>
+              <span className="text-[9px] font-bold uppercase tracking-widest text-gray-400 mt-1">Этаж</span>
+            </div>
+            <button
+              onClick={() => { setFloor(1); setFocusedLoc(null); }}
+              disabled={floor === 1}
+              className={`p-2 rounded-xl transition-colors ${floor === 1 ? 'text-gray-700 cursor-not-allowed' : 'text-white hover:bg-white/10 hover:text-[#E1FF00]'}`}
+            >
+              <ChevronDown size={24} />
+            </button>
+          </div>
+
+          <div 
+            className="relative w-[280px] h-[360px] transition-transform duration-700 ease-in-out group-hover:scale-105"
+            style={{
+              transformStyle: 'preserve-3d',
+              transform: getMapTransform()
+            }}
+          >
+            <div className="absolute inset-0 bg-[#1A1A1A] rounded-[2rem] border-[6px] border-[#333] shadow-[15px_15px_0px_rgba(0,0,0,0.8)] overflow-hidden">
+              <div className="absolute inset-0 opacity-20" style={{ 
+                backgroundImage: 'linear-gradient(#444 2px, transparent 2px), linear-gradient(90deg, #444 2px, transparent 2px)', 
+                backgroundSize: '30px 30px' 
+              }}></div>
+              
+              {/* Декорации меняются в зависимости от этажа */}
+              {floor === 1 ? (
+                <>
+                  <div className="absolute top-[10%] left-[10%] w-[40%] h-[40%] bg-[#E1FF00]/10 border border-[#E1FF00]/30 rounded-2xl flex items-center justify-center">
+                    <span className="text-[#E1FF00]/20 font-black text-3xl transform rotate-45 pointer-events-none">MAIN</span>
+                  </div>
+                  <div className="absolute bottom-[15%] left-[15%] w-[25%] h-[20%] bg-[#FF66CC]/10 border border-[#FF66CC]/30 rounded-full"></div>
+                </>
+              ) : (
+                <>
+                  <div className="absolute top-[20%] left-[40%] w-[45%] h-[35%] bg-[#00E5FF]/10 border border-[#00E5FF]/30 rounded-2xl flex items-center justify-center">
+                     <span className="text-[#00E5FF]/20 font-black text-2xl transform rotate-45 pointer-events-none">ЛЕКТОРИЙ</span>
+                  </div>
+                  <div className="absolute bottom-[20%] right-[15%] w-[35%] h-[30%] bg-[#9B51E0]/10 border border-[#9B51E0]/30 rounded-2xl"></div>
+                </>
+              )}
+            </div>
+
+            {currentLocations.map((loc) => {
+              const isFocused = focusedLoc === loc.id;
+              return (
+                <div
+                  key={loc.id}
+                  onClick={() => setFocusedLoc(isFocused ? null : loc.id)}
+                  className={`absolute flex flex-col items-center justify-end transform cursor-pointer transition-all duration-300 hover:scale-125 hover:z-50 ${isFocused ? 'scale-125 z-50' : (focusedLoc ? 'opacity-50' : '')}`}
+                  style={{ 
+                    top: loc.top, 
+                    left: loc.left,
+                    transform: 'translate(-50%, -100%) rotateZ(35deg) rotateX(-55deg) translateZ(20px)',
+                    transformStyle: 'preserve-3d'
+                  }}
+                >
+                  <div 
+                    className="absolute bottom-[-5px] w-12 h-4 bg-black/80 rounded-full blur-[4px]" 
+                    style={{ transform: 'rotateX(55deg) rotateZ(-35deg) translateZ(-10px)' }}
+                  ></div>
+                  
+                  <div className={`w-14 h-14 rounded-2xl ${loc.color} shadow-[0_10px_20px_rgba(0,0,0,0.5)] border-4 ${isFocused ? 'border-[#E1FF00]' : 'border-[#0A0A0A]'} flex items-center justify-center relative overflow-hidden transition-colors`}>
+                    <div className="absolute inset-0 bg-white/20"></div>
+                    <div className="absolute inset-x-0 bottom-0 h-1/2 bg-black/10"></div>
+                    <loc.icon size={24} className="text-black relative z-10 drop-shadow-md" />
+                  </div>
+                  
+                  <span className="mt-3 text-[11px] font-black bg-[#1A1A1A]/90 backdrop-blur-md text-white border border-white/20 px-3 py-1.5 rounded-lg shadow-xl whitespace-nowrap uppercase tracking-wider relative z-10">
+                    {loc.title}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Блок Навигация внутри карты - сдвинут к левому краю */}
+          <div className="absolute bottom-0 left-0 w-full pt-10 pb-4 px-4 bg-gradient-to-t from-[#111] via-[#111]/80 to-transparent z-20">
+            <h3 className="font-bold mb-3 text-gray-400 uppercase tracking-widest text-xs">Навигация</h3>
+            <div className="flex overflow-x-auto gap-3 no-scrollbar pb-2 snap-x pr-4">
+              {currentLocations.map((loc) => (
+                <div 
+                  key={`legend-${loc.id}`} 
+                  onClick={() => setFocusedLoc(focusedLoc === loc.id ? null : loc.id)}
+                  className={`snap-center shrink-0 bg-[#1A1A1A]/90 backdrop-blur-md p-3 rounded-2xl flex items-center gap-3 border transition-colors cursor-pointer min-w-[160px] ${
+                    focusedLoc === loc.id ? 'border-[#E1FF00] bg-[#222]' : 'border-white/10 hover:border-white/30'
+                  }`}
+                >
+                  <div className={`w-10 h-10 rounded-xl ${loc.color} flex items-center justify-center shrink-0 shadow-lg`}>
+                    <loc.icon size={18} className="text-black" />
+                  </div>
+                  <span className="text-sm font-bold leading-tight text-white">{loc.title}</span>
+                </div>
+              ))}
+              {currentLocations.length === 0 && (
+                <div className="snap-center shrink-0 text-gray-500 text-sm font-medium py-2">
+                  На этом этаже пока нет локаций
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ScheduleSection({ events, onSelectEvent, onPlayStream, favorites }) {
+  const [activeFilter, setActiveFilter] = useState('Все');
+  
+  // Добавлен фильтр Live
+  const filters = ['Все', 'Избранное', 'Live', 'Лекция', 'Бизнес', 'Интерактив', 'Backend', 'ML'];
+
+  // Обновлена логика фильтрации
+  const filteredEvents = activeFilter === 'Все'
+    ? events
+    : activeFilter === 'Избранное'
+      ? events.filter(e => favorites.includes(e.id))
+      : activeFilter === 'Live'
+        ? events.filter(e => e.streamAvailable)
+        : events.filter(e => e.tags.includes(activeFilter));
+
+  return (
+    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <div className="px-5 pt-2 pb-6">
+        <h2 className="text-4xl font-black uppercase tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-[#9B51E0] via-[#FF66CC] to-[#E1FF00]">
+          Расписание
+        </h2>
+      </div>
+
+      {/* Filters */}
+      <div className="flex overflow-x-auto px-5 pb-6 gap-2 no-scrollbar">
+        {filters.map(filter => (
+          <button
+            key={filter}
+            onClick={() => setActiveFilter(filter)}
+            className={`px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-all border flex items-center ${
+              activeFilter === filter
+                ? 'bg-[#E1FF00] text-black border-[#E1FF00]'
+                : filter === 'Избранное'
+                  ? 'bg-[#1A1A1A] text-white border-[#E1FF00]/30 hover:border-[#E1FF00]/80'
+                  : filter === 'Live'
+                    ? 'bg-[#1A1A1A] text-white border-red-500/30 hover:border-red-500/80'
+                    : 'bg-[#1A1A1A] text-gray-400 border-white/10 hover:border-white/30'
+            }`}
+          >
+            {/* Добавлен красный индикатор для фильтра Live */}
+            {filter === 'Live' && (
+              <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse mr-2"></span>
+            )}
+            {filter}
+          </button>
+        ))}
+      </div>
+
+      {/* Events List */}
+      <div className="px-5 pb-6 space-y-4">
+        {filteredEvents.length === 0 ? (
+          <div className="text-center py-16 text-gray-500 bg-[#1A1A1A] rounded-3xl border border-white/5">
+            {activeFilter === 'Избранное' ? (
+               <Star className="mx-auto mb-3 opacity-20" size={48} />
+            ) : (
+               <Calendar className="mx-auto mb-3 opacity-20" size={48} />
+            )}
+            <p className="font-medium">{activeFilter === 'Избранное' ? 'У вас пока нет избранных событий' : 'Ничего не найдено'}</p>
+          </div>
+        ) : (
+          filteredEvents.map(event => (
+            <div
+              key={event.id}
+              onClick={() => onSelectEvent(event)}
+              className="bg-[#1A1A1A] p-6 rounded-3xl border border-white/5 hover:border-[#9B51E0]/50 transition-all cursor-pointer group relative overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#9B51E0] rounded-full blur-[60px] opacity-0 group-hover:opacity-20 transition-opacity pointer-events-none"></div>
+              
+              <div className="flex justify-between items-start mb-4 relative z-10">
+                <div className="inline-flex items-center gap-2 bg-black/50 text-[#E1FF00] text-sm font-mono font-bold px-3 py-1.5 rounded-lg border border-[#E1FF00]/20">
+                  {event.time}
+                </div>
+                {event.streamAvailable && (
+                  <div className="flex items-center gap-1.5 text-white text-xs font-bold bg-red-500/20 border border-red-500/30 px-2.5 py-1.5 rounded-lg">
+                    <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                    LIVE
+                  </div>
+                )}
+              </div>
+
+              <h3 className="text-xl font-black leading-tight mb-4 group-hover:text-[#E1FF00] transition-colors relative z-10">
+                {event.title}
+              </h3>
+
+              <div className="flex items-center gap-3 mb-5 relative z-10">
+                <div className="w-10 h-10 rounded-full bg-[#2A2A2A] overflow-hidden flex items-center justify-center border border-white/10">
+                  <User size={18} className="text-gray-400" />
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-white">{event.speaker}</p>
+                  <p className="text-xs text-gray-500">{event.role}</p>
+                </div>
+              </div>
+
+              <div className="flex justify-between items-center pt-5 border-t border-white/10 relative z-10">
+                <div className="flex items-center gap-1.5 text-sm text-gray-400 font-medium">
+                  <MapPin size={16} className="text-[#9B51E0]" />
+                  <span>{event.location}</span>
+                </div>
+                {event.streamAvailable ? (
+                  <button
+                    onClick={(e) => { 
+                      e.stopPropagation(); 
+                      onPlayStream(event); 
+                    }}
+                    className="flex items-center gap-1.5 text-xs font-bold bg-white text-black px-4 py-2.5 rounded-xl hover:bg-[#E1FF00] transition-colors"
+                  >
+                    <Play size={12} fill="currentColor" />
+                    Смотреть
+                  </button>
+                ) : (
+                  <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">
+                    <ChevronRight size={16} className="text-gray-500" />
+                  </div>
+                )}
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
+
+function BadgeSection() {
+  const [isQRModalOpen, setIsQRModalOpen] = useState(false);
+
+  return (
+    <div className="p-5 animate-in fade-in slide-in-from-bottom-4 duration-500 relative">
+      {/* ID Card */}
+      <div className="relative rounded-[2rem] p-7 shadow-2xl mb-8 overflow-hidden bg-gradient-to-br from-[#E1FF00] to-[#92A800] text-black border border-[#E1FF00]/50">
+        <div className="absolute -top-10 -right-10 w-48 h-48 bg-white/30 rounded-full blur-3xl"></div>
+        <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-black/10 rounded-full blur-2xl"></div>
+        
+        <div className="relative z-10">
+            <div className="flex justify-between items-end mb-10 gap-3">
+              <div>
+                <p className="text-black/60 text-xs font-black uppercase tracking-widest mb-2">Участник / 2026</p>
+                <h2 className="text-4xl font-black leading-none tracking-tighter uppercase">Алексей<br/>Смирнов</h2>
+                <div className="mt-3 inline-block bg-black text-[#E1FF00] text-xs font-mono font-bold px-3 py-1.5 rounded-lg">
+                  Frontend Developer
+                </div>
+              </div>
+              <div 
+                onClick={() => setIsQRModalOpen(true)}
+                className="w-[116px] h-[116px] bg-white rounded-2xl p-2.5 flex items-center justify-center shadow-lg cursor-pointer hover:scale-105 transition-all duration-300 border-2 border-transparent hover:border-black shrink-0"
+                title="Нажмите для увеличения"
+              >
+                <QrCode className="w-full h-full text-black pointer-events-none" strokeWidth={1.5} />
+              </div>
+            </div>
+
+          <div className="flex gap-2">
+            <span className="bg-black/10 border border-black/20 px-3 py-1.5 rounded-lg text-xs font-bold">#YY-1024</span>
+            <span className="bg-black text-[#E1FF00] px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider">VIP Pass</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Gamification */}
+      <div className="bg-[#1A1A1A] rounded-3xl p-6 border border-white/5">
+        <div className="flex justify-between items-end mb-6">
+          <h3 className="text-xl font-black uppercase tracking-tight text-white">Ачивки</h3>
+          <span className="text-xs font-black text-black bg-[#E1FF00] px-3 py-1.5 rounded-full">
+            3 / 6 СОБРАНО
+          </span>
+        </div>
+        
+        <div className="grid grid-cols-3 gap-4">
+          {stickersData.map(sticker => (
+            <div
+              key={sticker.id}
+              className={`flex flex-col items-center justify-center p-4 rounded-2xl transition-all ${
+                sticker.unlocked
+                  ? 'bg-[#2A2A2A] border border-white/10'
+                  : 'bg-[#111] border border-white/5 opacity-50'
+              }`}
+            >
+              <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-3 ${sticker.color} ${!sticker.unlocked && 'grayscale'}`}>
+                <sticker.icon size={20} />
+              </div>
+              <span className="text-[10px] text-center font-bold uppercase tracking-wider leading-tight text-gray-300">
+                {sticker.name}
+              </span>
+            </div>
+          ))}
+        </div>
+        
+        <p className="text-center text-xs text-gray-500 mt-6 font-medium">
+          Собери все стикеры и получи мерч на стенде!
+        </p>
+      </div>
+
+      {/* Модалка для увеличенного QR кода */}
+      {isQRModalOpen && (
+        <div 
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-6 backdrop-blur-md animate-in fade-in duration-300"
+          onClick={() => setIsQRModalOpen(false)}
+        >
+          <div 
+            className="bg-white p-8 rounded-[2rem] flex flex-col items-center w-full max-w-[320px] animate-in zoom-in-95 duration-300 shadow-2xl" 
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="w-full flex justify-between items-center mb-6">
+              <h3 className="text-black font-black uppercase text-xl tracking-tight">Отсканируй</h3>
+              <button onClick={() => setIsQRModalOpen(false)} className="bg-gray-100 p-2 rounded-full hover:bg-gray-200 transition-colors text-black">
+                <X size={20} />
+              </button>
+            </div>
+            
+            <div className="bg-white p-2 rounded-xl border-4 border-black/5">
+              <QrCode size={240} className="text-black" />
+            </div>
+            
+            <p className="text-gray-500 text-sm mt-6 text-center font-medium">
+              Покажи этот код на входе или на стендах партнеров
+            </p>
+            
+            <div className="mt-6 w-full bg-[#E1FF00] text-black text-center py-3 rounded-xl font-bold uppercase tracking-wider shadow-lg shadow-[#E1FF00]/20">
+              #YY-1024
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// --- UTILS & MICRO-COMPONENTS ---
+function TabItem({ icon: Icon, label, isActive, onClick }) {
+  return (
+    <button
+      onClick={onClick}
+      className={`flex flex-col items-center justify-center w-24 gap-1.5 transition-all duration-300 ${
+        isActive ? 'text-[#E1FF00] transform -translate-y-1' : 'text-gray-500 hover:text-gray-300'
+      }`}
+    >
+      <div className={`p-2.5 rounded-2xl transition-all duration-300 ${
+        isActive ? 'bg-[#E1FF00]/10' : 'bg-transparent'
+      }`}>
+        <Icon size={24} strokeWidth={isActive ? 2.5 : 2} />
+      </div>
+      <span className={`text-[10px] font-bold uppercase tracking-wider ${isActive ? 'text-[#E1FF00]' : 'text-gray-500'}`}>
+        {label}
+      </span>
+    </button>
+  );
+}
+
+function EventModal({ event, onClose, onPlayStream, isFavorite, onToggleFavorite }) {
+  const [showSpeakerProfile, setShowSpeakerProfile] = useState(false);
+
+  return (
+    <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center px-4 pb-4 sm:p-0">
+      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity" onClick={onClose}></div>
+      
+      <div className="bg-[#1A1A1A] border border-white/10 w-full max-w-md rounded-[2.5rem] p-7 relative z-10 animate-in slide-in-from-bottom-8 sm:zoom-in-95 duration-300 shadow-2xl overflow-hidden min-h-[500px] flex flex-col">
+        
+        {/* Кнопка закрытия модалки */}
+        <button
+          onClick={onClose}
+          className="absolute top-5 right-5 w-10 h-10 bg-white/5 rounded-full flex items-center justify-center text-gray-400 hover:bg-white/10 hover:text-white transition-colors z-30"
+        >
+          <X size={20} />
+        </button>
+
+        {/* --- СЛОЙ 1: ОСНОВНАЯ ИНФОРМАЦИЯ О СОБЫТИИ --- */}
+        <div className={`transition-all duration-300 flex-1 flex flex-col ${showSpeakerProfile ? 'opacity-0 -translate-x-full absolute pointer-events-none' : 'opacity-100 translate-x-0 relative'}`}>
+          <div className="mb-6 pt-2">
+            <span className="inline-block bg-[#E1FF00] text-black px-3 py-1.5 rounded-lg text-xs font-mono font-bold mb-4">
+              {event.time}
+            </span>
+            <h2 className="text-2xl font-black leading-tight mb-4 text-white uppercase tracking-tight">{event.title}</h2>
+            
+            <div className="flex items-center gap-2 text-gray-400 text-sm font-medium bg-black/30 w-fit px-3 py-2 rounded-xl border border-white/5">
+              <MapPin size={16} className="text-[#00E5FF]" />
+              <span>{event.location}</span>
+            </div>
+          </div>
+
+          <p className="text-gray-300 text-sm leading-relaxed mb-6 flex-1">
+            {event.description}
+          </p>
+
+          <div 
+            onClick={() => setShowSpeakerProfile(true)}
+            className="bg-black/40 border border-white/5 p-4 rounded-2xl flex items-center justify-between mb-8 cursor-pointer hover:bg-black/60 hover:border-[#E1FF00]/30 transition-all group"
+          >
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-full bg-[#2A2A2A] border border-white/10 flex items-center justify-center shadow-inner group-hover:border-[#E1FF00]/30 transition-colors">
+                <User size={24} className="text-gray-400 group-hover:text-[#E1FF00]" />
+              </div>
+              <div>
+                <p className="font-bold text-white text-lg group-hover:text-[#E1FF00] transition-colors">{event.speaker}</p>
+                <p className="text-xs text-[#E1FF00] font-mono mt-1 uppercase">{event.role}</p>
+              </div>
+            </div>
+            <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-[#E1FF00]/10 transition-colors">
+              <ChevronRight size={18} className="text-gray-500 group-hover:text-[#E1FF00]" />
+            </div>
+          </div>
+
+          <div className="flex gap-3 mt-auto">
+            {event.streamAvailable && (
+              <button 
+                onClick={onPlayStream}
+                className="flex-1 bg-[#E1FF00] text-black font-black uppercase tracking-wider py-4 rounded-2xl flex items-center justify-center gap-2 hover:bg-[#c9e300] transition-all hover:scale-[1.02]"
+              >
+                <Play size={18} fill="currentColor" />
+                Трансляция
+              </button>
+            )}
+            <button
+              onClick={onToggleFavorite}
+              className={`${event.streamAvailable ? 'w-16' : 'flex-1'} bg-[#2A2A2A] text-white font-bold py-4 rounded-2xl flex items-center justify-center hover:bg-[#333] transition-colors border border-white/10`}
+              title={isFavorite ? "Убрать из избранного" : "Добавить в избранное"}
+            >
+              <Star size={20} className={isFavorite ? "text-[#E1FF00]" : (event.streamAvailable ? "text-gray-400 hover:text-[#E1FF00]" : "mr-2 text-[#E1FF00]")} fill={isFavorite ? "currentColor" : "none"} />
+              {!event.streamAvailable && (isFavorite ? "В избранном" : "В избранное")}
+            </button>
+          </div>
+        </div>
+
+        {/* --- СЛОЙ 2: ПРОФИЛЬ СПИКЕРА --- */}
+        <div className={`absolute inset-0 p-7 pt-9 flex flex-col bg-[#1A1A1A] transition-all duration-300 ${showSpeakerProfile ? 'translate-x-0 opacity-100 z-20' : 'translate-x-full opacity-0 pointer-events-none'}`}>
+           <button 
+            onClick={() => setShowSpeakerProfile(false)} 
+            className="flex items-center gap-2 text-gray-400 hover:text-white mb-6 w-fit transition-colors"
+           >
+              <ChevronLeft size={20} />
+              <span className="font-bold text-sm uppercase tracking-wider">К событию</span>
+           </button>
+
+           <div className="flex-1 overflow-y-auto no-scrollbar pb-6">
+              <div className="w-24 h-24 rounded-full bg-[#2A2A2A] border border-white/10 flex items-center justify-center mb-6 shadow-inner relative">
+                 <User size={40} className="text-gray-500" />
+                 <div className="absolute -bottom-2 -right-2 bg-[#E1FF00] w-8 h-8 rounded-full flex items-center justify-center border-4 border-[#1A1A1A]">
+                   <Star size={14} className="text-black" fill="currentColor" />
+                 </div>
+              </div>
+              
+              <h3 className="text-3xl font-black uppercase tracking-tight text-white mb-2 leading-none">{event.speaker}</h3>
+              <div className="inline-block bg-black text-[#E1FF00] border border-[#E1FF00]/20 px-3 py-1.5 rounded-lg text-xs font-mono font-bold mb-8 shadow-sm">
+                {event.role}
+              </div>
+
+              <h4 className="text-xs font-black text-gray-500 uppercase tracking-widest mb-3 border-b border-white/5 pb-2">О спикере</h4>
+              <p className="text-gray-300 text-sm leading-relaxed mb-6">
+                {event.speakerBio || 'Подробная информация о спикере появится чуть позже. Следите за обновлениями в приложении!'}
+              </p>
+
+              <div className="flex gap-2">
+                <button className="w-full bg-white text-black font-black py-3 rounded-xl hover:bg-[#E1FF00] transition-colors uppercase tracking-wider text-xs shadow-lg">
+                   Вопрос спикеру
+                </button>
+              </div>
+           </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StreamPlayer({ event, onClose }) {
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  if (isFullscreen) {
+    return (
+      <div className="fixed inset-0 z-[120] bg-black flex flex-col animate-in fade-in duration-300">
+        <div className="absolute top-0 w-full p-5 bg-gradient-to-b from-black/80 to-transparent z-20 flex justify-between items-center">
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5 text-white text-xs font-bold bg-red-600 px-2.5 py-1.5 rounded-lg">
+              <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+              LIVE
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <button onClick={() => setIsFullscreen(false)} className="w-10 h-10 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors border border-white/10">
+              <Minimize size={20} />
+            </button>
+            <button onClick={onClose} className="w-10 h-10 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors border border-white/10">
+              <X size={20} />
+            </button>
+          </div>
+        </div>
+        
+        <div className="flex-1 relative flex items-center justify-center bg-[#050505]">
+          <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at center, #E1FF00 0%, transparent 50%)' }}></div>
+          <div className="text-center text-gray-500 relative z-10 flex flex-col items-center">
+            <div className="w-20 h-20 rounded-full bg-white/5 flex items-center justify-center mb-6 animate-pulse border border-white/10">
+              <Play size={40} className="text-[#E1FF00] ml-2" fill="currentColor" />
+            </div>
+            <p className="font-mono text-sm uppercase tracking-widest text-[#E1FF00] mb-2">Медиаплеер</p>
+            <p className="text-xs max-w-[200px] leading-relaxed opacity-60">Полноэкранный режим видеопотока</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center px-4 pb-4 sm:p-0">
+      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity" onClick={onClose}></div>
+      <div className="bg-[#1A1A1A] border border-white/10 w-full max-w-md rounded-[2.5rem] overflow-hidden shadow-2xl relative z-10 animate-in slide-in-from-bottom-8 sm:zoom-in-95 duration-300 flex flex-col">
+        
+        <div className="relative h-64 bg-[#050505] flex items-center justify-center group">
+          <div className="absolute top-4 w-full px-4 flex justify-between items-center z-20">
+            <div className="flex items-center gap-1.5 text-white text-xs font-bold bg-red-600/80 backdrop-blur-md border border-red-500/50 px-2.5 py-1.5 rounded-lg">
+              <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+              Прямой эфир
+            </div>
+            <div className="flex items-center gap-2">
+              <button onClick={() => setIsFullscreen(true)} className="w-8 h-8 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+                <Maximize size={16} />
+              </button>
+              <button onClick={onClose} className="w-8 h-8 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+                <X size={16} />
+              </button>
+            </div>
+          </div>
+
+          <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at center, #E1FF00 0%, transparent 50%)' }}></div>
+          
+          <div className="text-center text-gray-500 relative z-10 flex flex-col items-center mt-4">
+            <div 
+              className="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center mb-3 animate-pulse border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
+              onClick={() => setIsFullscreen(true)}
+            >
+              <Play size={24} className="text-[#E1FF00] ml-1" fill="currentColor" />
+            </div>
+            <p className="font-mono text-[10px] uppercase tracking-widest text-[#E1FF00]">Медиаплеер</p>
+          </div>
+        </div>
+
+        <div className="p-6 bg-[#0A0A0A] border-t border-white/5">
+          <h3 className="text-white font-black uppercase text-xl leading-tight mb-3">{event.title}</h3>
+          <div className="flex items-center gap-3 bg-[#1A1A1A] p-3 rounded-xl border border-white/5">
+            <div className="w-10 h-10 rounded-full bg-[#2A2A2A] flex items-center justify-center border border-white/10">
+              <User size={16} className="text-gray-400" />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-white text-sm font-bold">{event.speaker}</span>
+              <span className="text-gray-500 text-xs">{event.location}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
